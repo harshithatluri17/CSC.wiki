@@ -7,7 +7,7 @@ from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
 import requests
 import os
 # Replace 'your_bot_token' with your actual bot token
-TOKEN = '7147499817:AAFVheTtaPDg2slHpFkJO-v7huwhregkewo'
+TOKEN = 'YOUR-BOT-TOKEN'
 
 def start(update, context):
     context.bot.send_message(chat_id=update.effective_chat.id, text="Hello! Send me an image to upload.")
@@ -40,8 +40,8 @@ def handle_image(update, context):
                 file_extension = 'jpg'
 
             # Prepare the PUT request
-            bucket='cscprojectdemo'
-            response = api_url = f'https://2kn3e1m7wj.execute-api.us-east-1.amazonaws.com/demo/{bucket}/{filename}'  # Replace with your API URL
+            bucket='BUCKET-NAME'
+            response = api_url = f'API-GATEWAY-URL/{bucket}/{filename}'  # Replace with your API URL
             print(response)
             files = {'image': (f'image.{file_extension}', image_file.content, content_type)}  # Adjust content type if needed
             try:
@@ -144,7 +144,7 @@ def lambda_handler(event, context):
     
 def send_telegram_message(chat_id, text):
     
-    telegram_bot_token = "7147499817:AAFVheTtaPDg2slHpFkJO-v7huwhregkewo"
+    telegram_bot_token = "TELEGRAM-BOT-TOKEN"
     host = "api.telegram.org"
     path = f"/bot{telegram_bot_token}/sendMessage"
 
